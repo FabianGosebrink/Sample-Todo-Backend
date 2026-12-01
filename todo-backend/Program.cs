@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using TodoBackend.Extensions;
+using TodoBackend.Hubs;
 using TodoBackend.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,5 +39,6 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHub<TodoHub>("/todohub");
 
 app.Run();
