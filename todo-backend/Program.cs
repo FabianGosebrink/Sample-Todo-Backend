@@ -15,11 +15,12 @@ builder.Services.AddScoped<ITodoRepository, TodoRepository>();
 builder.Services.AddSignalR();
 builder.Services.AddMappingProfiles();
 builder.Services.AddVersioning();
+builder.Services.AddOpenApiDocuments("v1", "v2");
 
 var app = builder.Build();
 
 // OpenAPI documents are served at /openapi/{version}.json, the Scalar UI at /scalar
-app.MapOpenApi().WithDocumentPerVersion();
+app.MapOpenApi();
 app.MapScalarApiReference(options =>
 {
     options.WithTitle("Sample Todo API");
