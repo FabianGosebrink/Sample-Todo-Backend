@@ -1,15 +1,15 @@
-﻿using TodoBackend.Models;
-using AutoMapper;
+using Mapster;
+using TodoBackend.Models;
 
 namespace TodoBackend.MappingProfiles
 {
-    public class TodoMappings : Profile
+    public class TodoMappings : IRegister
     {
-        public TodoMappings()
+        public void Register(TypeAdapterConfig config)
         {
-            CreateMap<TodoEntity, TodoDto>().ReverseMap();
-            CreateMap<TodoEntity, TodoCreateDto>().ReverseMap();
-            CreateMap<TodoEntity, TodoUpdateDto>().ReverseMap();
+            config.NewConfig<TodoEntity, TodoDto>().TwoWays();
+            config.NewConfig<TodoCreateDto, TodoEntity>();
+            config.NewConfig<TodoUpdateDto, TodoEntity>();
         }
     }
 }

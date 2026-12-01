@@ -1,6 +1,6 @@
 using System.Text.Json;
 using Asp.Versioning;
-using AutoMapper;
+using MapsterMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using TodoBackend.Extensions;
@@ -44,7 +44,7 @@ namespace TodoBackend.Controllers.v1
                 totalPages = queryParameters.GetTotalPages(allItemCount)
             };
 
-            Response.Headers.Add("X-Pagination", JsonSerializer.Serialize(paginationMetadata));
+            Response.Headers["X-Pagination"] = JsonSerializer.Serialize(paginationMetadata);
 
             return Ok(items.Select(x => _mapper.Map<TodoDto>(x)));
         }
@@ -53,7 +53,7 @@ namespace TodoBackend.Controllers.v1
         [Route("{id}", Name = nameof(GetSingle))]
         public ActionResult<TodoDto> GetSingle(Guid id)
         {
-            TodoEntity entity = _todoRepository.GetSingle(id);
+            TodoEntity? entity = _todoRepository.GetSingle(id);
 
             if (entity == null)
             {
@@ -97,7 +97,7 @@ namespace TodoBackend.Controllers.v1
                 return BadRequest();
             }
 
-            TodoEntity singleById = _todoRepository.GetSingle(id);
+            TodoEntity? singleById = _todoRepository.GetSingle(id);
 
             if (singleById == null)
             {
@@ -123,9 +123,9 @@ namespace TodoBackend.Controllers.v1
 
         [HttpDelete]
         [Route("{id}", Name = nameof(DeleteTodo))]
-        public ActionResult DeleteTodo(Guid id)
+        public async Task<ActionResult> DeleteTodo(Guid id)
         {
-            TodoEntity singleById = _todoRepository.GetSingle(id);
+            TodoEntity? singleById = _todoRepository.GetSingle(id);
 
             if (singleById == null)
             {
@@ -139,7 +139,7 @@ namespace TodoBackend.Controllers.v1
                 throw new Exception("Deleting an item failed on save.");
             }
 
-            _todoHubContext.Clients.All.SendAsync("todo-deleted", id);
+            await _todoHubContext.Clients.All.SendAsync("todo-deleted", id);
 
             return NoContent();
         }

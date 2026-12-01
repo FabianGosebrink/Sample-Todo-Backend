@@ -1,6 +1,15 @@
 @todo_backend_HostAddress = http://localhost:5070
 
-GET {{todo_backend_HostAddress}}/weatherforecast/
+GET {{todo_backend_HostAddress}}/api/v1/todos
 Accept: application/json
+
+###
+
+POST {{todo_backend_HostAddress}}/api/v1/todos
+Content-Type: application/json
+
+{
+  "value": "Buy milk"
+}
 
 ###

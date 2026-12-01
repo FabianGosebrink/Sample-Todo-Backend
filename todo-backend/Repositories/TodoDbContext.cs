@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using TodoBackend.Models;
 
 namespace TodoBackend.Repositories
@@ -11,7 +11,7 @@ namespace TodoBackend.Repositories
 
         }
 
-        public DbSet<TodoEntity> TodoItems { get; set; }
+        public DbSet<TodoEntity> TodoItems => Set<TodoEntity>();
 
     }
 }

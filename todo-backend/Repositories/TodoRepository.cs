@@ -1,4 +1,4 @@
-﻿using TodoBackend.Extensions;
+using TodoBackend.Extensions;
 using TodoBackend.Models;
 using System;
 using System.Linq;
@@ -16,7 +16,7 @@ namespace TodoBackend.Repositories
             _todoDbContext = dbContext;
         }
 
-        public TodoEntity GetSingle(Guid id)
+        public TodoEntity? GetSingle(Guid id)
         {
             return _todoDbContext.TodoItems.FirstOrDefault(x => x.Id == id);
         }
@@ -44,7 +44,7 @@ namespace TodoBackend.Repositories
 
             if (queryParameters.Done.HasValue)
             {
-                _allItems = _todoDbContext.TodoItems.Where(x => x.Done == queryParameters.Done.Value);
+                _allItems = _allItems.Where(x => x.Done == queryParameters.Done.Value);
             }
 
             if (queryParameters.HasQuery())

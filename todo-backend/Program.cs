@@ -1,16 +1,11 @@
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 using TodoBackend.Extensions;
 using TodoBackend.Repositories;
-using Microsoft.Extensions.Options;
-using Swashbuckle.AspNetCore.SwaggerGen;
-using TodoBackend;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 
 builder.Services.AddCustomCors("AllowAllOrigins");
 builder.Services.AddRouting(config => config.LowercaseUrls = true);
@@ -21,25 +16,17 @@ builder.Services.AddSignalR();
 builder.Services.AddMappingProfiles();
 builder.Services.AddVersioning();
 
-builder.Services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
-builder.Services.AddSwaggerGen();
-
 var app = builder.Build();
 
-app.UseSwagger();
-// Configure the HTTP request pipeline.
-app.UseSwaggerUI(options =>
+// OpenAPI documents are served at /openapi/{version}.json, the Scalar UI at /scalar
+app.MapOpenApi().WithDocumentPerVersion();
+app.MapScalarApiReference(options =>
 {
-    var descriptions = app.DescribeApiVersions();
-
-    // Build a swagger endpoint for each discovered API version
-    foreach (var description in descriptions)
-    {
-        var url = $"/swagger/{description.GroupName}/swagger.json";
-        var name = description.GroupName.ToUpperInvariant();
-        options.SwaggerEndpoint(url, name);
-    }
+    options.WithTitle("Sample Todo API");
+    options.AddDocument("v1", "V1", isDefault: true);
+    options.AddDocument("v2", "V2");
 });
+
 app.UseCors("AllowAllOrigins");
 
 app.UseDefaultFiles();

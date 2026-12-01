@@ -1,5 +1,5 @@
-﻿using AutoMapper;
-using Microsoft.Extensions.DependencyInjection;
+using Mapster;
+using MapsterMapper;
 using TodoBackend.MappingProfiles;
 
 namespace TodoBackend.Extensions
@@ -8,7 +8,11 @@ namespace TodoBackend.Extensions
     {
         public static void AddMappingProfiles(this IServiceCollection services)
         {
-            services.AddAutoMapper(typeof(TodoMappings));
+            var config = TypeAdapterConfig.GlobalSettings;
+            config.Scan(typeof(TodoMappings).Assembly);
+
+            services.AddSingleton(config);
+            services.AddScoped<IMapper, ServiceMapper>();
         }
     }
 }
